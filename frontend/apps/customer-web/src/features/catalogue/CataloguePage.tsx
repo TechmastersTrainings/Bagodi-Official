@@ -156,7 +156,7 @@ export const CataloguePage: React.FC = () => {
           sortBy,
           search: debouncedSearch || undefined,
           page,
-          pageSize: 20,
+          pageSize: 100,
         },
       }),
     retry: false,
@@ -187,7 +187,7 @@ export const CataloguePage: React.FC = () => {
   }, [allProducts, saleOnly]);
 
   const totalCount = saleOnly ? products.length : (serverProductData?.total ?? products.length);
-  const totalPages = serverProductData?.totalPages ?? Math.max(1, Math.ceil(totalCount / 20));
+  const totalPages = serverProductData?.totalPages ?? Math.max(1, Math.ceil(totalCount / 100));
 
   const updateParam = (key: string, value: string | undefined) => {
     const next = new URLSearchParams(searchParams);
